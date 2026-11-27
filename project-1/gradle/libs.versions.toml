@@ -1,0 +1,10 @@
+[versions]
+junit-jupiter = "6.0.1"
+selenium = "4.54.0"
+
+[libraries]
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+selenium = { module = "org.seleniumhq.selenium:selenium-java", version.ref = "selenium" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version = "2.4.21" }

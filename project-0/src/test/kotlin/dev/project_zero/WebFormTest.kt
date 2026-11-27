@@ -3,37 +3,32 @@ package dev.project_zero
 import java.time.Duration
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.TestInstance
-import org.openqa.selenium.WebDriver
 import org.openqa.selenium.By
 import org.openqa.selenium.chrome.ChromeDriver
 import org.openqa.selenium.chrome.ChromeOptions
 import org.openqa.selenium.support.ui.ExpectedConditions
 import org.openqa.selenium.support.ui.WebDriverWait
 
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class WebFormTest {
-    private val BravePath = "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
-    private val options = ChromeOptions().setBinary(BravePath)
-    private lateinit var driver: WebDriver
+    private val bravePath = "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
 
     @Test
     fun submitsTextAndDisplaysConfirmation() {
-        driver = ChromeDriver(options)
-        driver.get("https://www.selenium.dev/selenium/web/web-form.html")
+        val driver = ChromeDriver(ChromeOptions().setBinary(bravePath))
 
-        assertEquals("Web form", driver.title)
+        try {
+            driver.get("https://www.selenium.dev/selenium/web/web-form.html")
 
-        driver.manage().timeouts().implicitlyWait(Duration.ofMillis(500))
+            assertEquals("Web form", driver.title)
 
-        val textInput = driver.findElement(By.id("my-text-id"))
-        val submitButton = driver.findElement(By.cssSelector("button[type='submit']"))
-        textInput.sendKeys("Hello")
-        submitButton.click()
+            driver.findElement(By.id("my-text-id")).sendKeys("Hello")
+            driver.findElement(By.cssSelector("button[type='submit']")).click()
 
-        val confirmation = driver.findElement(By.id("message"))
-        assertEquals("Received!", confirmation.text)
-
-        driver.quit()
+            val confirmation = WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.visibilityOfElementLocated(By.id("message")))
+            assertEquals("Received!", confirmation.text)
+        } finally {
+            driver.quit()
+        }
     }
 }
