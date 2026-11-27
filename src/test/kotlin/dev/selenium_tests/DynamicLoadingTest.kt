@@ -31,7 +31,7 @@ class DynamicLoadingTest {
 
     @Test
     fun visibilityOfElementLocatedOne() {
-        driver.get(url + "/1")
+        driver.get("$url/1")
         driver.findElement(By.cssSelector("#start button"))
             .click()
 
@@ -49,7 +49,7 @@ class DynamicLoadingTest {
 
     @Test
     fun visibilityOfElementLocatedTwo() {
-        driver.get(url + "/2")
+        driver.get("$url/2")
         driver.findElement(By.cssSelector("#start button"))
             .click()
 
