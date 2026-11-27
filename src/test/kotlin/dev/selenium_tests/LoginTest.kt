@@ -1,4 +1,4 @@
-package dev.project_one
+package dev.selenium_tests
 
 import java.time.Duration
 import org.junit.jupiter.api.AfterEach
@@ -12,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions
 import org.openqa.selenium.support.ui.ExpectedConditions
 import org.openqa.selenium.support.ui.WebDriverWait
 
-class WebFormTest {
+class LoginTest {
     private companion object {
         const val VALID_USERNAME = "tomsmith"
         const val VALID_PASSWORD = "SuperSecretPassword!"

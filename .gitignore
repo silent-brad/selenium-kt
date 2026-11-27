@@ -1,2 +1,7 @@
-.idea
+.gradle/
+build/
+.kotlin
+.idea/
+out/
+*.log
 .DS_Store

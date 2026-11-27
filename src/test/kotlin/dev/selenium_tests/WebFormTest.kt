@@ -1,4 +1,4 @@
-package dev.project_zero
+package dev.selenium_tests
 
 import java.time.Duration
 import org.junit.jupiter.api.Assertions.assertEquals
